@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum StatusPemesanan {
+  DIAJUKAN
+  DISETUJUI
+  DITOLAK
+  SELESAI
+}
+
+model Buggy {
+  id            Int         @id @default(autoincrement())
+  kodeUnit      String      @unique
+  namaBuggy     String
+  kapasitasMaks Int
+  slotTersedia  Int
+  statusAktif   Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  ruteHalte     RuteBuggy[]
+  pemesanan     Pemesanan[]
+}
+
+model Halte {
+  id                  Int         @id @default(autoincrement())
+  kodeHalte           String      @unique
+  namaHalte           String
+  zona                String
+  createdAt           DateTime    @default(now())
+
+  ruteBuggy           RuteBuggy[]
+  pemesananAsal       Pemesanan[] @relation("HalteAsal")
+  pemesananTujuan     Pemesanan[] @relation("HalteTujuan")
+}
+
+// Tabel penghubung Many-to-Many antara Buggy <-> Halte
+model RuteBuggy {
+  id                  Int   @id @default(autoincrement())
+  buggyId             Int
+  halteId             Int
+  urutanPemberhentian Int
+
+  buggy               Buggy @relation(fields: [buggyId], references: [id], onDelete: Cascade)
+  halte               Halte @relation(fields: [halteId], references: [id], onDelete: Cascade)
+
+  @@unique([buggyId, halteId])
+}
+
+// Tabel Induk Pemesanan
+model Pemesanan {
+  id              Int               @id @default(autoincrement())
+  buggyId         Int
+  halteAsalId     Int
+  halteTujuanId   Int
+  namaPemesan     String
+  jumlahKursi     Int
+  status          StatusPemesanan   @default(DIAJUKAN)
+  catatan         String?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  buggy           Buggy             @relation(fields: [buggyId], references: [id])
+  halteAsal       Halte             @relation("HalteAsal", fields: [halteAsalId], references: [id])
+  halteTujuan     Halte             @relation("HalteTujuan", fields: [halteTujuanId], references: [id])
+  detailPenumpang DetailPenumpang[]
+  logs            LogTransaksi[]
+}
+
+// Tabel Detail Penumpang (Induk-Detail dengan Pemesanan)
+model DetailPenumpang {
+  id            Int       @id @default(autoincrement())
+  pemesananId   Int
+  namaPenumpang String
+  nrp           String
+
+  pemesanan     Pemesanan @relation(fields: [pemesananId], references: [id], onDelete: Cascade)
+}
+
+// Tabel Audit Log untuk prisma.$transaction
+model LogTransaksi {
+  id            Int       @id @default(autoincrement())
+  pemesananId   Int
+  aksi          String    // Contoh: "SETUJUI", "TOLAK", "SELESAI"
+  perubahanSlot Int       // Contoh: -2, 0, +2
+  sisaSlotAkhir Int
+  keterangan    String?
+  createdAt     DateTime  @default(now())
+
+  pemesanan     Pemesanan @relation(fields: [pemesananId], references: [id], onDelete: Cascade)
+}
