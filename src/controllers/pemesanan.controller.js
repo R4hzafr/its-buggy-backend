@@ -99,7 +99,8 @@ async function cekReferensi(client, data) {
 
 // GET /api/pemesanan?search=&status=&buggyId=&sort=&order=&page=&limit=
 const daftar = asyncHandler(async (req, res) => {
-  const { search, status, buggyId, sort, order } = req.query;
+  const { search, status, buggyId, order } = req.query;
+  const sort = req.query.sort || req.query.sortBy;
   const errors = [];
 
   const page = req.query.page === undefined ? 1 : Number(req.query.page);
