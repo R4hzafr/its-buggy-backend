@@ -1,11 +1,12 @@
 const express = require('express');
+const { daftar, detail, buat, ubah, hapus } = require('../controllers/pemesanan.controller');
+
 const router = express.Router();
 
-// TODO (Orang 2 - Issue #4):
-// GET    /api/pemesanan (search, filter, sort, pagination)
-// GET    /api/pemesanan/:id
-// POST   /api/pemesanan (Induk + DetailPenumpang)
-// PUT    /api/pemesanan/:id (khusus status DIAJUKAN)
-// DELETE /api/pemesanan/:id (khusus status DIAJUKAN)
+router.get('/', daftar);
+router.get('/:id', detail);
+router.post('/', buat);
+router.put('/:id', ubah);
+router.delete('/:id', hapus);
 
 module.exports = router;
