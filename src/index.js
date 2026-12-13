@@ -3,11 +3,11 @@ const express = require('express');
 const cors = require('cors');
 const { HttpError } = require('./lib/httpError');
 
-const transaksiRoutes = require('./routes/transaksi.routes'); // Orang 1
-const pemesananRoutes = require('./routes/pemesanan.routes'); // Orang 2
-const buggyRoutes = require('./routes/buggy.routes');         // Orang 3
-const halteRoutes = require('./routes/halte.routes');         // Orang 3
-const dashboardRoutes = require('./routes/dashboard.routes'); // Orang 4
+const transaksiRoutes = require('./routes/transaksi.routes');
+const pemesananRoutes = require('./routes/pemesanan.routes');
+const buggyRoutes = require('./routes/buggy.routes');
+const halteRoutes = require('./routes/halte.routes');
+const dashboardRoutes = require('./routes/dashboard.routes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
