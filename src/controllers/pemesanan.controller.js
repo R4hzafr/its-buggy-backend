@@ -97,9 +97,9 @@ async function cekReferensi(client, data) {
 
 // ---------- handler ----------
 
-// GET /api/pemesanan?search=&status=&buggyId=&sort=&order=&page=&limit=
+// GET /api/pemesanan?search=&status=&buggyId=&nrp=&sort=&order=&page=&limit=
 const daftar = asyncHandler(async (req, res) => {
-  const { search, status, buggyId, order } = req.query;
+  const { search, status, buggyId, nrp, order } = req.query;
   const sort = req.query.sort || req.query.sortBy;
   const errors = [];
 
@@ -124,6 +124,11 @@ const daftar = asyncHandler(async (req, res) => {
   const where = {};
   if (statusFilter) where.status = statusFilter;
   if (buggyId) where.buggyId = Number(buggyId);
+
+  const nrpFilter = typeof nrp === 'string' ? nrp.trim() : '';
+  if (nrpFilter) {
+    where.detailPenumpang = { some: { nrp: nrpFilter } };
+  }
 
   const kataKunci = typeof search === 'string' ? search.trim() : '';
   if (kataKunci) {

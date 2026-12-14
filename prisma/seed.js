@@ -18,39 +18,45 @@ const buggyData = [
 ];
 
 const halteData = [
-  { kodeHalte: 'GBU', namaHalte: 'Gerbang Utama ITS', zona: 'Gerbang' },
-  { kodeHalte: 'REK', namaHalte: 'Rektorat', zona: 'Akademik' },
-  { kodeHalte: 'PER', namaHalte: 'Perpustakaan Pusat', zona: 'Akademik' },
-  { kodeHalte: 'DTI', namaHalte: 'Departemen Teknologi Informasi', zona: 'Akademik' },
-  { kodeHalte: 'TEL', namaHalte: 'Departemen Teknik Elektro', zona: 'Akademik' },
+  { kodeHalte: 'FTSPK', namaHalte: 'FTSPK (Teknik Geomatika - PWK)', zona: 'Akademik' },
+  { kodeHalte: 'REK', namaHalte: 'Rektorat', zona: 'Administrasi' },
+  { kodeHalte: 'FSAD', namaHalte: 'FSAD', zona: 'Akademik' },
+  { kodeHalte: 'GOR', namaHalte: 'GOR Pertamina', zona: 'Olahraga' },
   { kodeHalte: 'MSJ', namaHalte: 'Masjid Manarul Ilmi', zona: 'Fasilitas' },
-  { kodeHalte: 'SCR', namaHalte: 'Student Center', zona: 'Fasilitas' },
+  { kodeHalte: 'FTEIC', namaHalte: 'FTEIC (Sistem Informasi - Teknik Informatika)', zona: 'Akademik' },
+  { kodeHalte: 'FTI', namaHalte: 'FTI', zona: 'Akademik' },
   { kodeHalte: 'ASR', namaHalte: 'Asrama Mahasiswa', zona: 'Asrama' },
+  { kodeHalte: 'RS', namaHalte: 'RS ITS', zona: 'Kesehatan' },
+  { kodeHalte: 'FTK', namaHalte: 'FTK', zona: 'Akademik' },
+  { kodeHalte: 'FDKBD', namaHalte: 'FDKBD', zona: 'Akademik' },
+  { kodeHalte: 'ROB', namaHalte: 'Robotika', zona: 'Riset' },
+  { kodeHalte: 'PENS', namaHalte: 'PENS', zona: 'Politeknik' },
+  { kodeHalte: 'PPNS', namaHalte: 'PPNS', zona: 'Politeknik' },
 ];
 
-// Rute tiap buggy = urutan halte yang dilalui
+// Rute tiap buggy = urutan halte yang dilalui (Many-to-Many RuteBuggy)
 const ruteData = {
-  'B-01': ['GBU', 'REK', 'PER', 'DTI', 'TEL'],
-  'B-02': ['DTI', 'PER', 'SCR', 'MSJ', 'ASR'],
-  'B-03': ['GBU', 'REK', 'MSJ', 'SCR', 'ASR'],
-  'B-04': ['DTI', 'TEL', 'PER'],
+  'B-01': ['MSJ', 'FTEIC', 'FTI', 'ASR'],            // Buggy Merah
+  'B-02': ['ROB', 'FTSPK', 'PENS', 'PPNS'],          // Buggy Biru
+  'B-03': ['FTSPK', 'REK', 'FSAD', 'GOR'],           // Buggy Hijau
+  'B-04': ['FTI', 'RS', 'FTK', 'FTEIC', 'FDKBD'],    // Buggy Kuning
 };
 
 // Urutan array = urutan kejadian (dipakai untuk menghitung jejak slot di log)
 const pemesananData = [
-  { pemesan: 'Aditya Pratama', buggy: 'B-01', asal: 'GBU', tujuan: 'DTI', status: 'DIAJUKAN', catatan: 'Menuju kelas pagi',
+  { pemesan: 'Aditya Pratama', buggy: 'B-01', asal: 'MSJ', tujuan: 'FTEIC', status: 'DIAJUKAN', catatan: 'Menuju kelas pagi',
     penumpang: [['Aditya Pratama', '5027241001'], ['Bagas Wicaksono', '5027241002']] },
-  { pemesan: 'Citra Lestari', buggy: 'B-04', asal: 'DTI', tujuan: 'PER', status: 'DIAJUKAN', catatan: 'Kerja kelompok di perpustakaan',
+  { pemesan: 'Citra Lestari', buggy: 'B-04', asal: 'FTI', tujuan: 'FTEIC', status: 'DIAJUKAN', catatan: 'Kerja kelompok di FTEIC',
     penumpang: [['Citra Lestari', '5027241003'], ['Dimas Saputra', '5027241004'], ['Eka Putri', '5027241005']] },
-  { pemesan: 'Fajar Nugroho', buggy: 'B-04', asal: 'DTI', tujuan: 'TEL', status: 'DIAJUKAN',
+  { pemesan: 'Fajar Nugroho', buggy: 'B-04', asal: 'RS', tujuan: 'FDKBD', status: 'DIAJUKAN',
     penumpang: [['Fajar Nugroho', '5027241006'], ['Gita Ramadhani', '5027241007'], ['Hendra Kusuma', '5027241008']] },
-  { pemesan: 'Indah Permata', buggy: 'B-01', asal: 'REK', tujuan: 'TEL', status: 'DISETUJUI',
+  { pemesan: 'Indah Permata', buggy: 'B-01', asal: 'FTEIC', tujuan: 'ASR', status: 'DISETUJUI',
     penumpang: [['Indah Permata', '5027241009'], ['Joko Santoso', '5027241010']] },
-  { pemesan: 'Kartika Sari', buggy: 'B-02', asal: 'DTI', tujuan: 'ASR', status: 'DISETUJUI',
+  { pemesan: 'Kartika Sari', buggy: 'B-02', asal: 'ROB', tujuan: 'PPNS', status: 'DISETUJUI',
     penumpang: [['Kartika Sari', '5027241011'], ['Lukman Hakim', '5027241012'], ['Maya Anggraini', '5027241013']] },
-  { pemesan: 'Nanda Firmansyah', buggy: 'B-03', asal: 'GBU', tujuan: 'MSJ', status: 'DITOLAK', alasan: 'Buggy sedang perawatan',
+  { pemesan: 'Nanda Firmansyah', buggy: 'B-03', asal: 'FTSPK', tujuan: 'GOR', status: 'DITOLAK', alasan: 'Buggy sedang perawatan',
     penumpang: [['Nanda Firmansyah', '5027241014'], ['Oki Prasetyo', '5027241015']] },
-  { pemesan: 'Putri Ayu', buggy: 'B-03', asal: 'SCR', tujuan: 'ASR', status: 'SELESAI',
+  { pemesan: 'Putri Ayu', buggy: 'B-03', asal: 'REK', tujuan: 'FSAD', status: 'SELESAI',
     penumpang: [['Putri Ayu', '5027241016'], ['Rizky Maulana', '5027241017'], ['Sinta Dewi', '5027241018'], ['Taufik Hidayat', '5027241019']] },
 ];
 

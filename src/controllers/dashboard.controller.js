@@ -14,12 +14,20 @@ function parseBuggyId(raw) {
   return id;
 }
 
-// GET /api/dashboard/summary?buggyId=
+// GET /api/dashboard/summary?buggyId=&nrp=
 const summary = asyncHandler(async (req, res) => {
   const buggyId = parseBuggyId(req.query.buggyId);
-  const wherePemesanan = buggyId ? { buggyId } : {};
+  const nrpFilter = typeof req.query.nrp === 'string' ? req.query.nrp.trim() : '';
+
+  const wherePemesanan = {};
+  if (buggyId) wherePemesanan.buggyId = buggyId;
+  if (nrpFilter) wherePemesanan.detailPenumpang = { some: { nrp: nrpFilter } };
+
   const whereBuggy = buggyId ? { id: buggyId } : {};
-  const whereLog = buggyId ? { pemesanan: { buggyId } } : {};
+  const whereLog = {};
+  if (buggyId || nrpFilter) {
+    whereLog.pemesanan = wherePemesanan;
+  }
 
   const [grouped, buggies, recentLogs] = await prisma.$transaction([
     prisma.pemesanan.groupBy({
@@ -37,6 +45,15 @@ const summary = asyncHandler(async (req, res) => {
         kapasitasMaks: true,
         slotTersedia: true,
         statusAktif: true,
+        ruteHalte: {
+          orderBy: { urutanPemberhentian: 'asc' },
+          select: {
+            urutanPemberhentian: true,
+            halte: {
+              select: { id: true, kodeHalte: true, namaHalte: true },
+            },
+          },
+        },
       },
     }),
     prisma.logTransaksi.findMany({
