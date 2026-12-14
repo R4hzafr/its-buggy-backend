@@ -87,6 +87,29 @@ async function cekReferensi(client, data) {
   if (!ada.has(data.halteTujuanId)) errors.push({ field: 'halteTujuanId', message: 'Halte tujuan tidak ditemukan' });
   if (errors.length) throw new HttpError(400, 'Validasi gagal', errors);
 
+  // Pastikan halte asal & tujuan benar-benar ada di jalur RuteBuggy unit tersebut
+  const ruteBuggy = await client.ruteBuggy.findMany({
+    where: { buggyId: data.buggyId },
+    select: { halteId: true },
+  });
+  const halteDiRute = new Set(ruteBuggy.map((r) => r.halteId));
+  if (halteDiRute.size > 0) {
+    const ruteErrors = [];
+    if (!halteDiRute.has(data.halteAsalId)) {
+      ruteErrors.push({ field: 'halteAsalId', message: `Halte asal tidak berada pada jalur ${buggy.namaBuggy}` });
+    }
+    if (!halteDiRute.has(data.halteTujuanId)) {
+      ruteErrors.push({ field: 'halteTujuanId', message: `Halte tujuan tidak berada pada jalur ${buggy.namaBuggy}` });
+    }
+    if (ruteErrors.length) {
+      throw new HttpError(
+        400,
+        `Halte naik dan turun harus berada pada jalur resmi ${buggy.namaBuggy} (${buggy.kodeUnit})`,
+        ruteErrors
+      );
+    }
+  }
+
   if (data.penumpang.length > buggy.kapasitasMaks) {
     throw new HttpError(400, `Jumlah penumpang (${data.penumpang.length}) melebihi kapasitas maksimum Buggy ${buggy.kodeUnit} (${buggy.kapasitasMaks} kursi)`, [
       { field: 'detailPenumpang', message: `Maksimal ${buggy.kapasitasMaks} penumpang untuk unit ini` },
