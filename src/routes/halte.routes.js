@@ -1,11 +1,13 @@
 const express = require('express');
+const { daftar, options, detail, buat, ubah, hapus } = require('../controllers/halte.controller');
+
 const router = express.Router();
 
-// TODO (Orang 3 - Issue #7):
-// GET    /api/halte
-// GET    /api/halte/options
-// POST   /api/halte
-// PUT    /api/halte/:id
-// DELETE /api/halte/:id
+router.get('/', daftar);
+router.get('/options', options);
+router.get('/:id', detail);
+router.post('/', buat);
+router.put('/:id', ubah);
+router.delete('/:id', hapus);
 
 module.exports = router;
