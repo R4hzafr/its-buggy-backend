@@ -1,7 +1,8 @@
 const express = require('express');
+const { summary } = require('../controllers/dashboard.controller');
+
 const router = express.Router();
 
-// TODO (Orang 4 - Issue #10):
-// GET /api/dashboard/summary?buggyId=
+router.get('/summary', summary);
 
 module.exports = router;

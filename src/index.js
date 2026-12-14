@@ -8,6 +8,8 @@ const pemesananRoutes = require('./routes/pemesanan.routes');
 const buggyRoutes = require('./routes/buggy.routes');
 const halteRoutes = require('./routes/halte.routes');
 const dashboardRoutes = require('./routes/dashboard.routes');
+const buggyController = require('./controllers/buggy.controller');
+const halteController = require('./controllers/halte.controller');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -25,6 +27,10 @@ app.use('/api/pemesanan', pemesananRoutes);
 app.use('/api/buggy', buggyRoutes);
 app.use('/api/halte', halteRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+
+// Alias endpoint dropdown agar kompatibel dengan pemanggilan Frontend (/api/options/*)
+app.get('/api/options/buggy', buggyController.options);
+app.get('/api/options/halte', halteController.options);
 
 // 404 untuk endpoint yang tidak dikenal
 app.use((req, res) => {

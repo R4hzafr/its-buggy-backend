@@ -1,11 +1,13 @@
 const express = require('express');
+const { daftar, options, detail, buat, ubah, hapus } = require('../controllers/buggy.controller');
+
 const router = express.Router();
 
-// TODO (Orang 3 - Issue #7):
-// GET    /api/buggy
-// GET    /api/buggy/options
-// POST   /api/buggy
-// PUT    /api/buggy/:id (termasuk update relasi M:N RuteBuggy)
-// DELETE /api/buggy/:id
+router.get('/', daftar);
+router.get('/options', options);
+router.get('/:id', detail);
+router.post('/', buat);
+router.put('/:id', ubah);
+router.delete('/:id', hapus);
 
 module.exports = router;
