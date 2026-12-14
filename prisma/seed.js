@@ -42,23 +42,8 @@ const ruteData = {
   'B-04': ['FTI', 'RS', 'FTK', 'FTEIC', 'FDKBD'],    // Buggy Kuning
 };
 
-// Urutan array = urutan kejadian (dipakai untuk menghitung jejak slot di log)
-const pemesananData = [
-  { pemesan: 'Aditya Pratama', buggy: 'B-01', asal: 'MSJ', tujuan: 'FTEIC', status: 'DIAJUKAN', catatan: 'Menuju kelas pagi',
-    penumpang: [['Aditya Pratama', '5027241001'], ['Bagas Wicaksono', '5027241002']] },
-  { pemesan: 'Citra Lestari', buggy: 'B-04', asal: 'FTI', tujuan: 'FTEIC', status: 'DIAJUKAN', catatan: 'Kerja kelompok di FTEIC',
-    penumpang: [['Citra Lestari', '5027241003'], ['Dimas Saputra', '5027241004'], ['Eka Putri', '5027241005']] },
-  { pemesan: 'Fajar Nugroho', buggy: 'B-04', asal: 'RS', tujuan: 'FDKBD', status: 'DIAJUKAN',
-    penumpang: [['Fajar Nugroho', '5027241006'], ['Gita Ramadhani', '5027241007'], ['Hendra Kusuma', '5027241008']] },
-  { pemesan: 'Indah Permata', buggy: 'B-01', asal: 'FTEIC', tujuan: 'ASR', status: 'DISETUJUI',
-    penumpang: [['Indah Permata', '5027241009'], ['Joko Santoso', '5027241010']] },
-  { pemesan: 'Kartika Sari', buggy: 'B-02', asal: 'ROB', tujuan: 'PPNS', status: 'DISETUJUI',
-    penumpang: [['Kartika Sari', '5027241011'], ['Lukman Hakim', '5027241012'], ['Maya Anggraini', '5027241013']] },
-  { pemesan: 'Nanda Firmansyah', buggy: 'B-03', asal: 'FTSPK', tujuan: 'GOR', status: 'DITOLAK', alasan: 'Buggy sedang perawatan',
-    penumpang: [['Nanda Firmansyah', '5027241014'], ['Oki Prasetyo', '5027241015']] },
-  { pemesan: 'Putri Ayu', buggy: 'B-03', asal: 'REK', tujuan: 'FSAD', status: 'SELESAI',
-    penumpang: [['Putri Ayu', '5027241016'], ['Rizky Maulana', '5027241017'], ['Sinta Dewi', '5027241018'], ['Taufik Hidayat', '5027241019']] },
-];
+// Mulai dari 0 pemesanan agar setiap NRP mahasiswa & setiap sopir buggy mulai dari kondisi bersih (kursi penuh)
+const pemesananData = [];
 
 const jamLalu = (n) => new Date(Date.now() - n * 60 * 60 * 1000);
 

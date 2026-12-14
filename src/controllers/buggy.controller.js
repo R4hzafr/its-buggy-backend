@@ -240,4 +240,39 @@ const hapus = asyncHandler(async (req, res) => {
   res.json({ message: 'Unit buggy berhasil dihapus' });
 });
 
-module.exports = { daftar, options, detail, buat, ubah, hapus };
+// PATCH /api/buggy/:id/slot -> sopir mengubah sisa slot (atau delta +1 turun / -1 naik)
+const ubahSlot = asyncHandler(async (req, res) => {
+  const id = parseId(req.params.id);
+  const buggy = await prisma.buggy.findUnique({ where: { id } });
+  if (!buggy) throw new HttpError(404, `Buggy dengan id ${id} tidak ditemukan`);
+
+  let targetSlot;
+  if (req.body.delta !== undefined) {
+    const delta = Number(req.body.delta);
+    if (!Number.isInteger(delta)) {
+      throw new HttpError(400, 'delta harus berupa angka bulat');
+    }
+    targetSlot = buggy.slotTersedia + delta;
+  } else if (req.body.slotTersedia !== undefined) {
+    targetSlot = Number(req.body.slotTersedia);
+  } else {
+    throw new HttpError(400, 'Kirimkan delta atau slotTersedia');
+  }
+
+  if (!Number.isInteger(targetSlot) || targetSlot < 0 || targetSlot > buggy.kapasitasMaks) {
+    throw new HttpError(
+      400,
+      `Slot tersedia harus antara 0 sampai ${buggy.kapasitasMaks} kursi.`
+    );
+  }
+
+  const data = await prisma.buggy.update({
+    where: { id },
+    data: { slotTersedia: targetSlot },
+    include: INCLUDE_BUGGY,
+  });
+
+  res.json({ message: 'Slot kursi buggy berhasil diperbarui', data });
+});
+
+module.exports = { daftar, options, detail, buat, ubah, ubahSlot, hapus };
