@@ -3,8 +3,8 @@
 Sistem manajemen pemesanan kursi armada *buggy car* kampus, pemantauan kapasitas *real-time*, dan **Live Tracking Peta Kampus ITS Sukolilo** untuk **Proyek Akhir Pemrograman Web (ET234305 — Departemen Teknologi Informasi, Institut Teknologi Sepuluh Nopember)**.
 
 🔗 **Repositori Terkait:**
-- **Backend API (Node.js + Express + Prisma + Neon PostgreSQL):** [https://github.com/R4hzafr/its-buggy-backend](https://github.com/R4hzafr/its-buggy-backend)
-- **Frontend Web (React + Vite + Tailwind CSS + Native Fetch API):** [https://github.com/R4hzafr/its-buggy-frontend](https://github.com/R4hzafr/its-buggy-frontend)
+- **Backend API (Node.js + Express + Prisma + Neon PostgreSQL):** [https://github.com/R4hzafr/kelompok-8_backend](https://github.com/R4hzafr/kelompok-8_backend)
+- **Frontend Web (React + Vite + Tailwind CSS + Native Fetch API):** [https://github.com/R4hzafr/kelompok-8_frontend](https://github.com/R4hzafr/kelompok-8_frontend)
 
 ---
 
@@ -146,8 +146,8 @@ Base URL Lokal: `http://localhost:3000/api`
 ### Langkah Menjalankan
 ```bash
 # 1. Clone repositori backend
-git clone https://github.com/R4hzafr/its-buggy-backend.git
-cd its-buggy-backend
+git clone https://github.com/R4hzafr/kelompok-8_backend.git
+cd kelompok-8_backend
 
 # 2. Instal seluruh dependensi
 npm install
@@ -200,10 +200,10 @@ Proyek ini dikerjakan secara kolaboratif oleh 4 anggota dengan pembagian fokus *
 
 | Anggota | Nama / GitHub | Fokus & Repositori | Kontribusi Utama |
 | :--- | :--- | :--- | :--- |
-| **Orang 1** | **Azhari Rahma Putri** (`@azharirahmaputri-123`) | Frontend (`its-buggy-frontend`) | Halaman Detail Pemesanan dengan parameter URL (`/pemesanan/:id`), komponen `LogTimeline`, `StatusBadge`, wrapper `Fetch API` (`src/services/api.js`), penanganan *error/rollback banner*, serta integrasi sesi peran Penumpang & Sopir. |
-| **Orang 2** | **Airlangga** (`@airLANggA-pocket`) | Frontend (`its-buggy-frontend`) | Halaman Daftar Pemesanan (*search, filter, sort, pagination*), komponen `PaginationBar`, Form Pemesanan Dinamis (`DetailPenumpang` & dropdown Halte sesuai rute Buggy), Portal Login, Dashboard & Peta Interaktif Kampus ITS (`ItsCampusMap.jsx`), serta halaman Master Buggy & Halte. |
-| **Orang 3** | **Daffulhaq** (`5027251033`) | Backend (`its-buggy-backend`) | Konfigurasi Neon PostgreSQL & Prisma ORM (skema 6 tabel & migrasi), skrip `seed.js`, CRUD Pemesanan Induk–Detail beserta query *search/filter/sort/pagination*, serta endpoint Transaksi Status atomik (`setujui`, `tolak`, `selesai`) dengan `prisma.$transaction` & 3 aturan bisnis. |
-| **Orang 4** | **M. Faris Roisul Azhar** (`@R4hzafr`) | Backend (`its-buggy-backend`) | CRUD Master Halte + proteksi relasi terpakai, CRUD Armada Buggy + sinkronisasi relasi Many-to-Many `RuteBuggy` & kontrol slot sopir (`PATCH /:id/slot`), Endpoint Dropdown Options (`/api/options/*`), Endpoint Agregasi Dashboard (`groupBy`), Endpoint Live Tracking Peta Kampus ITS (`/api/tracking`), perancangan ERD, & pengujian 3 skenario wajib. |
+| **Orang 1** | **Azhari Rahma Putri** (`@azharirahmaputri-123`) | Frontend (`kelompok-8_frontend`) | Halaman Detail Pemesanan dengan parameter URL (`/pemesanan/:id`), komponen `LogTimeline`, `StatusBadge`, wrapper `Fetch API` (`src/services/api.js`), penanganan *error/rollback banner*, serta integrasi sesi peran Penumpang & Sopir. |
+| **Orang 2** | **Airlangga** (`@airLANggA-pocket`) | Frontend (`kelompok-8_frontend`) | Halaman Daftar Pemesanan (*search, filter, sort, pagination*), komponen `PaginationBar`, Form Pemesanan Dinamis (`DetailPenumpang` & dropdown Halte sesuai rute Buggy), Portal Login, Dashboard & Peta Interaktif Kampus ITS (`ItsCampusMap.jsx`), serta halaman Master Buggy & Halte. |
+| **Orang 3** | **Daffulhaq** (`5027251033`) | Backend (`kelompok-8_backend`) | Konfigurasi Neon PostgreSQL & Prisma ORM (skema 6 tabel & migrasi), skrip `seed.js`, CRUD Pemesanan Induk–Detail beserta query *search/filter/sort/pagination*, serta endpoint Transaksi Status atomik (`setujui`, `tolak`, `selesai`) dengan `prisma.$transaction` & 3 aturan bisnis. |
+| **Orang 4** | **M. Faris Roisul Azhar** (`@R4hzafr`) | Backend (`kelompok-8_backend`) | CRUD Master Halte + proteksi relasi terpakai, CRUD Armada Buggy + sinkronisasi relasi Many-to-Many `RuteBuggy` & kontrol slot sopir (`PATCH /:id/slot`), Endpoint Dropdown Options (`/api/options/*`), Endpoint Agregasi Dashboard (`groupBy`), Endpoint Live Tracking Peta Kampus ITS (`/api/tracking`), perancangan ERD, & pengujian 3 skenario wajib. |
 
 ---
 
