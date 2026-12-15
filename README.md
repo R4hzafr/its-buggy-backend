@@ -23,63 +23,8 @@ Backend REST API untuk **Proyek Akhir Pemrograman Web (ET234305 — Departemen T
 
 Menerapkan relasi **Induk–Detail** (`Pemesanan` → `DetailPenumpang`) dan relasi **Many-to-Many** (`Buggy` ↔ `Halte` melalui tabel penghubung `RuteBuggy`):
 
-```mermaid
-erDiagram
-    Buggy ||--o{ RuteBuggy : "melewati"
-    Halte ||--o{ RuteBuggy : "dilalui"
-    Buggy ||--o{ Pemesanan : "melayani"
-    Halte ||--o{ Pemesanan : "halteAsal"
-    Halte ||--o{ Pemesanan : "halteTujuan"
-    Pemesanan ||--|{ DetailPenumpang : "memiliki"
-    Pemesanan ||--o{ LogTransaksi : "mencatat"
+<img width="1436" height="1574" alt="ERD_fp-pemweb" src="https://github.com/user-attachments/assets/ed4ed4f8-9745-4587-80ab-c085ab9f3536" />
 
-    Buggy {
-        int id PK
-        string kodeUnit UK
-        string namaBuggy
-        int kapasitasMaks
-        int slotTersedia
-        boolean statusAktif
-    }
-    Halte {
-        int id PK
-        string kodeHalte UK
-        string namaHalte
-        string zona
-    }
-    RuteBuggy {
-        int id PK
-        int buggyId FK
-        int halteId FK
-        int urutanPemberhentian
-    }
-    Pemesanan {
-        int id PK
-        int buggyId FK
-        int halteAsalId FK
-        int halteTujuanId FK
-        string namaPemesan
-        int jumlahKursi
-        enum status
-        string catatan
-        datetime createdAt
-    }
-    DetailPenumpang {
-        int id PK
-        int pemesananId FK
-        string namaPenumpang
-        string nrp
-    }
-    LogTransaksi {
-        int id PK
-        int pemesananId FK
-        string aksi
-        int perubahanSlot
-        int sisaSlotAkhir
-        string keterangan
-        datetime createdAt
-    }
-```
 
 ---
 
